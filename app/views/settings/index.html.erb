@@ -1,0 +1,50 @@
+<div class="app-container">
+  <div class="app-content">
+    <header class="page-header">
+      <h1>⚙️ 設定</h1>
+      <p class="page-subtitle">表示モードや画面全体の見た目を切り替えます</p>
+    </header>
+
+    <section class="form-section">
+      <div class="form-section-header">
+        <span class="form-icon">🎨</span>
+        <h2>テーマ設定</h2>
+      </div>
+
+      <div class="form-content">
+        <p>ダークモードとライトモードを切り替えて、色味を好みに合わせてください。</p>
+
+        <div class="settings-actions" data-controller="theme">
+          <button type="button" class="secondary-button" data-action="click->theme#setDark">ダークモード</button>
+          <button type="button" class="secondary-button" data-action="click->theme#setLight">ライトモード</button>
+        </div>
+      </div>
+    </section>
+    <section class="form-section">
+      <div class="form-section-header">
+        <span class="form-icon">🗄️</span>
+        <h2>データベース接続情報</h2>
+      </div>
+
+      <div class="form-content">
+        <p>DBeaverなどのツールでデータベースに接続するための情報です。</p>
+
+        <div class="db-info">
+          <p><strong>ホスト:</strong> localhost</p>
+          <p><strong>ポート:</strong> 5432</p>
+          <p><strong>データベース:</strong> <%= @db_config[:database] %></p>
+          <p><strong>ユーザー:</strong> <%= @db_config[:username] %></p>
+          <p><strong>パスワード:</strong> <%= @db_config[:password] %></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="navigation-section">
+    <div class="navigation-buttons">
+      <%= link_to "メイン", root_path, class: "nav-button" %>
+      <%= link_to "設定", settings_path, class: "nav-button" %>
+      <%= button_to "ログアウト", logout_path, method: :delete, class: "nav-button logout-button" %>
+    </div>
+  </div>
+</div>
